@@ -5,7 +5,7 @@ import { generateClinicKey, openClinicGrant } from "../../src/crypto/clinic.js";
 import { doctorWrapAad } from "../../src/crypto/context.js";
 import { deriveKek, generateDoctorKey, unwrapDoctorKey } from "../../src/crypto/doctor.js";
 import { importP256Public } from "../../src/crypto/keys.js";
-import { fingerprint } from "../../src/fingerprint.js";
+import { fingerprint } from "../../src/key-digest.js";
 import { PREANEST, b, loadSejf } from "../helpers/vectors.js";
 
 const S = loadSejf();

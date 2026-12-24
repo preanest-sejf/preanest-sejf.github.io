@@ -4,7 +4,7 @@ import { sha256Hex } from "../bytes.js";
 import { generateClinicKey, openClinicGrant, sealClinicGrant } from "../crypto/clinic.js";
 import { importP256Pair, importP256Public } from "../crypto/keys.js";
 import { VaultError } from "../errors.js";
-import { fingerprint } from "../fingerprint.js";
+import { fingerprint } from "../key-digest.js";
 import { PROMPTS } from "../prompts.js";
 import { bytes, label, posInt, uuid } from "../validate.js";
 
