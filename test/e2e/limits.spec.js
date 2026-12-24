@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { authenticators, call, clickInVault, fakeInterviews, grantBobik2Clinic, openPanel, register, shiftClock, unlock, vaultFrame } from "./helpers.js";
+import { authenticators, call, clickInVault, fakeInterviews, grantPreanestClinic, openPanel, register, shiftClock, unlock, vaultFrame } from "./helpers.js";
 import { shiftableClock } from "./shims.js";
 
 test.skip(({ browserName }) => browserName !== "chromium", "wirtualne authenticatory tylko przez CDP (Chromium) — B-R9");
@@ -13,7 +13,7 @@ test("P-3: rate_limited w oknie, a 51. wywiad w sesji blokuje sejf (locked/limit
   await openPanel(page);
   const reg = await register(page, auth, { doctorId: 17, displayName: "dr Anna Nowak" });
   await unlock(page, reg, 17);
-  await grantBobik2Clinic(page, reg, 17);
+  await grantPreanestClinic(page, reg, 17);
   const interviews = await fakeInterviews(51);
 
   expect(await call(page, "open", { interviews: interviews.slice(0, 10), items: [] })).toMatchObject({ ok: true });

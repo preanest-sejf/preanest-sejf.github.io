@@ -1,9 +1,9 @@
 {
-  "name": "bobik-sejf",
-  "version": "0.3.0",
+  "name": "preanest-sejf",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
-  "description": "Sejf kluczy bobik-2: statyczna strona na osobnym originie (iframe), WebCrypto + WebAuthn PRF + HPKE.",
+  "description": "Sejf kluczy Preanest: statyczna strona na osobnym originie (iframe), WebCrypto + WebAuthn PRF + HPKE.",
   "scripts": {
     "test": "vitest run",
     "test:e2e": "playwright test",

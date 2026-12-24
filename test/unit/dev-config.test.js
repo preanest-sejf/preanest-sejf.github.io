@@ -16,13 +16,13 @@ function load(text) {
 }
 
 describe("originy panelu: produkcja i podmiana dev/E2E (rozstrzygnięcie 11, P9, P12)", () => {
-  it("VERSION 0.3.0; lista produkcyjna = panel bobik-2 pod https://bobik.iplweb.pl", () => {
-    expect(VERSION).toBe("0.3.0");
-    expect(ALLOWED_PARENT_ORIGINS).toEqual(["https://bobik.iplweb.pl"]);
+  it("VERSION 0.4.0; lista produkcyjna = panel Preanest pod https://preanest.pl", () => {
+    expect(VERSION).toBe("0.4.0");
+    expect(ALLOWED_PARENT_ORIGINS).toEqual(["https://preanest.pl"]);
     expect(Object.isFrozen(ALLOWED_PARENT_ORIGINS)).toBe(true);
   });
 
-  it("--dev-config: atrapa panelu i dev bobik-2; VERSION bez zmian", async () => {
+  it("--dev-config: atrapa panelu i dev Preanest; VERSION bez zmian", async () => {
     const mod = await load(rewriteParentOrigins(SRC, DEV_PARENT_ORIGINS));
     expect(mod.ALLOWED_PARENT_ORIGINS).toEqual(["http://127.0.0.1:8000", "http://localhost:8000"]);
     expect(mod.VERSION).toBe(VERSION);

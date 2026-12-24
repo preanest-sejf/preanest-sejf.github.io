@@ -13,9 +13,9 @@ import { PROMPTS } from "../prompts.js";
 import { bytes, label, list, posInt } from "../validate.js";
 import { evaluatePrf, registerCredential } from "../webauthn.js";
 
-export const RP_NAME = "Sejf kluczy bobik";
+export const RP_NAME = "Sejf kluczy Preanest";
 const PRF_SALT_LEN = 32;
-const userHandle = (doctorId) => utf8(`bobik-doctor-${doctorId}`);
+const userHandle = (doctorId) => utf8(`preanest-doctor-${doctorId}`);
 
 function parseCredentials(value) {
   return list(value, { min: 1, max: LIMITS.MAX_CREDENTIALS }, (c) => ({
@@ -88,7 +88,7 @@ export const register = {
             displayName,
             excludeIds: enrolled.map((e) => e.credentialId),
             prompt: PROMPTS.registerKey(n, displayName),
-            touchPrompt: PROMPTS.secondTouch(n),
+            touchPrompt: PROMPTS.secondTouch(`Klucz ${n}`),
           }),
         );
       }
@@ -127,7 +127,7 @@ export const addCredential = {
     const doctor = ctx.session.doctor;
     const spkiHex = await sha256Hex(spki);
     if (doctorId !== doctor.doctorId || spkiHex !== doctor.spkiHex) throw new VaultError("bad_args");
-    // Jedenasty wrap zablokowałby lekarzowi unlock (parseCredentials przyjmuje najwyżej 10).
+    // Dwudziesty pierwszy wrap zablokowałby lekarzowi unlock (parseCredentials przyjmuje najwyżej 20).
     if (credentials.length >= LIMITS.MAX_CREDENTIALS) throw new VaultError("max_credentials");
     await ctx.ask(PROMPTS.addExisting());
     // F3: chwilowa kopia eksportowalna wyłącznie do wrapKey dla nowego klucza, potem porzucona.
@@ -137,7 +137,7 @@ export const addCredential = {
       displayName: `Lekarz ${doctorId}`,
       excludeIds: credentials.map((c) => c.credentialId),
       prompt: PROMPTS.addNew(),
-      touchPrompt: PROMPTS.secondTouch(3),
+      touchPrompt: PROMPTS.secondTouch("Nowy klucz"),
     });
     try {
       return { credential: await wrapFor(exportable, doctorId, spkiHex, added) };

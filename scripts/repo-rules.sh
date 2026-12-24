@@ -2,7 +2,7 @@
 # Docelowe zabezpieczenia repo sejfu (README, „Zabezpieczenia repo”). Idempotentne; wymaga `gh`
 # zalogowanego jako administrator repo. Uruchomienie: bash scripts/repo-rules.sh
 set -euo pipefail
-R=repos/bobik-2/bobik-2.github.io
+R=repos/preanest-sejf/preanest-sejf.github.io
 CHECKS_APP=15368 # GitHub Actions
 
 # Ustawienia repo: wyłącznie merge commitem (otagowany commit musi zostać w historii main).

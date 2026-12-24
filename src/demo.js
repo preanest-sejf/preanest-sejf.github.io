@@ -47,7 +47,7 @@ function errorText(e) {
 
 // Odcisk sekretu PRF (separacja domeny), żeby pokazać, że sekret jest stały,
 // nie pokazując samego sekretu.
-const secretFingerprint = (prf) => fingerprint(new Uint8Array([...te.encode("bobik/demo-prf-fp|"), ...prf]));
+const secretFingerprint = (prf) => fingerprint(new Uint8Array([...te.encode("preanest/demo-prf-fp|"), ...prf]));
 
 function cell(text, cls) {
   const td = document.createElement("td");
@@ -129,7 +129,7 @@ async function addKey(name) {
   log(`rejestracja „${name}" — dotknij klucz`);
   const reg = await registerCredential(navigator.credentials, {
     rpId,
-    rpName: "Sejf kluczy bobik (demo)",
+    rpName: "Sejf kluczy Preanest (demo)",
     userId: crypto.getRandomValues(new Uint8Array(16)),
     userName: "demo",
     displayName: "Demo sejfu",

@@ -1,7 +1,7 @@
 // Podmiana listy originów panelu w src/config.js przy lokalnym serwowaniu (dev, E2E, B3).
 // Nigdy w buildzie: dist/ powstaje z `git archive` podpisanych tagów (rozstrzygnięcia 11 i 12).
 
-// Atrapa panelu (testy sejfu) i dev bobik-2 (docker compose / runserver na :8000).
+// Atrapa panelu (testy sejfu) i dev Preanest (docker compose / runserver na :8000).
 export const DEV_PARENT_ORIGINS = Object.freeze(["http://127.0.0.1:8000", "http://localhost:8000"]);
 
 const OPEN = "// <parent-origins>";

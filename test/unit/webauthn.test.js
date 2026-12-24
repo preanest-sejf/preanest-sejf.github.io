@@ -28,7 +28,7 @@ function fakeCred(rawId, prf, { attachment = "cross-platform", transports = ["us
 }
 
 describe("registerCredential", () => {
-  const args = { rpId: "bobik-2.github.io", rpName: "Sejf", userId: new Uint8Array(16), userName: "l", displayName: "L", salt: salt1, excludeIds: [id2] };
+  const args = { rpId: "preanest-sejf.github.io", rpName: "Sejf", userId: new Uint8Array(16), userName: "l", displayName: "L", salt: salt1, excludeIds: [id2] };
 
   it("zwraca id, prf przy rejestracji i przekazuje sól + excludeCredentials", async () => {
     const credentials = { create: vi.fn(async () => fakeCred(id1, { enabled: true, results: { first: prfOut.buffer } })) };
@@ -39,7 +39,7 @@ describe("registerCredential", () => {
     // Rozstrzygnięcie 6: PIN YubiKeya obowiązkowy — hmac-secret z UV i bez UV to różne sekrety.
     expect(pk.authenticatorSelection.userVerification).toBe("required");
     expect(pk.hints).toEqual(["security-key"]);
-    expect(pk.rp.id).toBe("bobik-2.github.io");
+    expect(pk.rp.id).toBe("preanest-sejf.github.io");
     expect(pk.extensions.prf.eval.first).toBe(salt1);
     expect(pk.excludeCredentials).toEqual([{ type: "public-key", id: id2 }]);
     expect(pk.pubKeyCredParams).toContainEqual({ type: "public-key", alg: -7 });
@@ -85,7 +85,7 @@ describe("evaluatePrf", () => {
 
   it("jedno get() z evalByCredential; wynik wskazuje klucz po rawId", async () => {
     const credentials = { get: vi.fn(async () => fakeCred(id2, { results: { first: prfOut.buffer } })) };
-    const res = await evaluatePrf(credentials, { rpId: "bobik-2.github.io", keys });
+    const res = await evaluatePrf(credentials, { rpId: "preanest-sejf.github.io", keys });
     expect(res).toEqual({ index: 1, prfFirst: prfOut });
     const pk = credentials.get.mock.calls[0][0].publicKey;
     expect(pk.hints).toEqual(["security-key"]);

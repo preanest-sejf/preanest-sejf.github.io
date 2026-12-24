@@ -6,7 +6,7 @@ const STATUS = { locked: "Sejf zablokowany", unlocked: "Sejf odblokowany" };
 const REFUSAL = {
   revoked: "Ta wersja sejfu jest unieważniona. Panel musi przejść na nowszą wersję.",
   browser_blocked: "Ta przeglądarka nie jest obsługiwana (Safari/WebKit). Użyj Chrome, Edge albo Firefoksa z kluczem sprzętowym.",
-  top_level: "Sejf działa wyłącznie osadzony w panelu bobik-2.",
+  top_level: "Sejf działa wyłącznie osadzony w panelu Preanest.",
 };
 
 export const statusText = (view) => (view.state === "refusing" ? REFUSAL[view.refusal] : STATUS[view.state]);
@@ -26,9 +26,9 @@ export const PROMPTS = {
     confirm: `Zarejestruj klucz ${n}`,
     cancel: "Anuluj",
   }),
-  secondTouch: (n) => ({
+  secondTouch: (label) => ({
     kind: "second_touch",
-    title: `Klucz ${n}: drugie dotknięcie`,
+    title: `${label}: drugie dotknięcie`,
     lines: ["Ten klucz nie zwrócił sekretu przy rejestracji (firmware starszy niż 5.8).", TOUCH],
     confirm: "Dotknij ponownie",
     cancel: "Anuluj",

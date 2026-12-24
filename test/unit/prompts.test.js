@@ -10,7 +10,7 @@ it("statusy po polsku", () => {
   expect(statusText({ state: "unlocked" })).toBe("Sejf odblokowany");
   expect(statusText({ state: "refusing", refusal: "revoked" })).toContain("unieważniona");
   expect(statusText({ state: "refusing", refusal: "browser_blocked" })).toContain("Safari");
-  expect(statusText({ state: "refusing", refusal: "top_level" })).toBe("Sejf działa wyłącznie osadzony w panelu bobik-2.");
+  expect(statusText({ state: "refusing", refusal: "top_level" })).toBe("Sejf działa wyłącznie osadzony w panelu Preanest.");
 });
 
 const IV = "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b";
@@ -59,7 +59,7 @@ it("każde potwierdzenie ma rodzaj, tytuł, linie i oba przyciski", () => {
   const all = [
     PROMPTS.registerKey(1, "dr A"),
     PROMPTS.registerKey(2, "dr A"),
-    PROMPTS.secondTouch(1),
+    PROMPTS.secondTouch("Klucz 1"),
     PROMPTS.unlock(),
     PROMPTS.addExisting(),
     PROMPTS.addNew(),

@@ -6,7 +6,7 @@ function memStorage() {
   return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) };
 }
 
-const entry = (id) => ({ credentialId: id, name: `klucz ${id}`, rpId: "bobik-2.github.io", salt: "c2Fs", createdAt: "2026-10-24T12:00:00Z", prfAtCreate: false, secretFingerprint: "AAAA" });
+const entry = (id) => ({ credentialId: id, name: `klucz ${id}`, rpId: "preanest-sejf.github.io", salt: "c2Fs", createdAt: "2026-10-24T12:00:00Z", prfAtCreate: false, secretFingerprint: "AAAA" });
 
 it("dodaje, listuje i zapomina klucze", () => {
   const s = createStore(memStorage());
@@ -34,6 +34,6 @@ it("storage rzucający wyjątki (tryb prywatny) -> działa w pamięci", () => {
 
 it("uszkodzony JSON -> pusta lista", () => {
   const st = memStorage();
-  st.setItem("bobik-sejf/demo/keys/v1", "{nie json");
+  st.setItem("preanest-sejf/demo/keys/v1", "{nie json");
   expect(createStore(st).list()).toEqual([]);
 });
