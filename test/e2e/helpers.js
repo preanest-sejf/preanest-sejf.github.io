@@ -7,7 +7,7 @@ import { sealClinicGrant } from "../../src/crypto/clinic.js";
 import { dekInfo } from "../../src/crypto/context.js";
 import { hpkeSeal } from "../../src/crypto/hpke.js";
 import { importP256Public } from "../../src/crypto/keys.js";
-import { BOBIK2, b } from "../helpers/vectors.js";
+import { PREANEST, b } from "../helpers/vectors.js";
 
 export const AUTH_OPTS = {
   protocol: "ctap2",
@@ -76,35 +76,35 @@ export async function unlock(page, reg, doctorId) {
   return res.result;
 }
 
-// Grant F4 klucza kliniki z bobik2_v1.json dla świeżo zarejestrowanego lekarza — liczony w Node,
+// Grant F4 klucza kliniki z preanest_v1.json dla świeżo zarejestrowanego lekarza — liczony w Node,
 // tak jak zrobiłby to inny posiadacz klucza kliniki (grant_clinic_access); potem load_clinic_key.
-export async function grantBobik2Clinic(page, reg, doctorId) {
+export async function grantPreanestClinic(page, reg, doctorId) {
   const doctorKey = await importP256Public(b(reg.public_key_der));
   const grant = await sealClinicGrant(doctorKey, {
-    clinicId: BOBIK2.clinic_id,
+    clinicId: PREANEST.clinic_id,
     doctorId,
-    clinicSpkiHex: await sha256Hex(b(BOBIK2.clinic.public_key_spki_der)),
-    pkcs8: b(BOBIK2.clinic.private_key_pkcs8_der),
+    clinicSpkiHex: await sha256Hex(b(PREANEST.clinic.public_key_spki_der)),
+    pkcs8: b(PREANEST.clinic.private_key_pkcs8_der),
   });
   const res = await call(page, "load_clinic_key", {
-    clinic_id: BOBIK2.clinic_id,
-    clinic_key_id: BOBIK2.clinic_key_id,
-    clinic_public_key_der: BOBIK2.clinic.public_key_spki_der,
+    clinic_id: PREANEST.clinic_id,
+    clinic_key_id: PREANEST.clinic_key_id,
+    clinic_public_key_der: PREANEST.clinic.public_key_spki_der,
     wrapped_private: toB64url(grant),
   });
-  expect(res, JSON.stringify(res)).toMatchObject({ ok: true, result: { fingerprint: BOBIK2.clinic.fingerprint } });
+  expect(res, JSON.stringify(res)).toMatchObject({ ok: true, result: { fingerprint: PREANEST.clinic.fingerprint } });
 }
 
-// Wywiady pod kluczem kliniki z bobik2_v1.json, z losowym DEK — do testu limitu.
+// Wywiady pod kluczem kliniki z preanest_v1.json, z losowym DEK — do testu limitu.
 export async function fakeInterviews(n) {
-  const pub = await importP256Public(b(BOBIK2.clinic.public_key_spki_der));
+  const pub = await importP256Public(b(PREANEST.clinic.public_key_spki_der));
   const out = [];
   for (let i = 0; i < n; i++) {
     const id = crypto.randomUUID();
     const wrap = await hpkeSeal(pub, utf8(dekInfo(id)), random(32));
-    out.push({ interview_id: id, interview_key_id: crypto.randomUUID(), clinic_key_id: BOBIK2.clinic_key_id, clinic_wrap: toB64url(wrap) });
+    out.push({ interview_id: id, interview_key_id: crypto.randomUUID(), clinic_key_id: PREANEST.clinic_key_id, clinic_wrap: toB64url(wrap) });
   }
   return out;
 }
 
-export const shiftClock = (page, ms) => vaultFrameHandle(page).evaluate((delta) => window.__bobikShiftClock(delta), ms);
+export const shiftClock = (page, ms) => vaultFrameHandle(page).evaluate((delta) => window.__preanestShiftClock(delta), ms);

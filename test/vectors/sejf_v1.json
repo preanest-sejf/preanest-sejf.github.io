@@ -1,30 +1,30 @@
 {
   "format": "sejf_v1",
-  "note": "Wektory formatów sejfu dla bobik-2 (spec B, „Wektory krzyżowe”). Klucze wyłącznie testowe. Bajty: base64url bez paddingu (F8). credentials: F1/F3 — wrap klucza lekarza pod KEK z HKDF(prf_output); prf_output to podstawiony wynik PRF (tylko do testów sejfu). clinic_grant: F4 klucza kliniki z bobik2_v1.json dla klucza lekarza z tego pliku. rsa_wrapped_dek: F6 DEK-u z bobik2_v1.json pod rsa_lease_key z bobik2_v1.json. clinic_fingerprint: F7 SPKI kliniki z bobik2_v1.json policzone w sejfie.",
+  "note": "Wektory formatów sejfu dla Preanest (spec B, „Wektory krzyżowe”). Klucze wyłącznie testowe. Bajty: base64url bez paddingu (F8). credentials: F1/F3 — wrap klucza lekarza pod KEK z HKDF(prf_output); prf_output to podstawiony wynik PRF (tylko do testów sejfu). clinic_grant: F4 klucza kliniki z preanest_v1.json dla klucza lekarza z tego pliku. rsa_wrapped_dek: F6 DEK-u z preanest_v1.json pod rsa_lease_key z preanest_v1.json. clinic_fingerprint: F7 SPKI kliniki z preanest_v1.json policzone w sejfie.",
   "doctor": {
     "doctor_id": 17,
-    "public_key_spki_der": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEat5Y_7gwDPRwrOvwNFuOcv4EM8gUCUt3KePAxYgiO4Ofk98bM3wLux6B8ASrnUbvhDskF7byFA4hDTSUnlqnMA",
-    "fingerprint": "YPVC NZHE BQCB PHCD PIUP HHEF GDEL 2CMJ"
+    "public_key_spki_der": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEkAxkXeYpAV_n3HKCr4Yoo680LP7wDGCNegG6JZVF2m83UR49B3asEv_YtGRF0aJj34Y2yQCfrb8_TGh_lv3iOw",
+    "fingerprint": "R4KS WKLS 5CMV WOXE XUSF VNXB EM5N YW64"
   },
   "credentials": [
     {
-      "credential_id": "F5O4tmRSUxXgcxj2z_y6NQ",
-      "prf_salt": "ZJWe1wkTuQbWYVQnX15lzbSg4ZSlx6hwMTVlVIy2jGw",
-      "wrapped_private": "ARASwyJRziVXkao0X27yzFrVmQ1Ybm5Sn5W-ns3tPM03E79sVBoaAUvjIdLYBjBK_rFf0eexSs_bKuKTrGJ-g1dR2NPt63Gn9iXZBbZmYi34FZx-J-IJk_To1aquXxDFTDTjMKb8hvo-JXkLtzf3L3Qq19bFsYef3sfbWI_eoNVDPC9KXaZqlFro4NbzVV2pWXVtZ1l-xKab8AUY8uhGf29wdlPaC2Q",
-      "prf_output": "YcqLW1xqXv6xTF4NAgrsprL6qVsqdOLWggqkR5soPAs"
+      "credential_id": "o4MF68CFWNba43PtVDUEbA",
+      "prf_salt": "4G_4aJuvppAxaOg8mKbPp6eLH5_9jpwtyzYqOZKFLuw",
+      "wrapped_private": "AXNxpawPUD-8Nlgb5VYQD1aAijjQE0270R8UGLKrRJbwkjvnf2sa6pCtLeE-8Rw1KaQE1_yuRORoDqRf4QmlRn1TpszLQhlHJmc084r72XVqoe5zlKolIzJeMsKBaH7euhUlBy70ekmWlXkNgSxvJnYWgxQrW4xaLcRChhcg0732VN_aSkXF9PD6h641B-VC783_WWzvy51I_WC4HkTSumfQxX7B3rc",
+      "prf_output": "2LfYT3UEVWOpG-JI6qhRYQCQyrTLDa0lSUHyG1TBh98"
     },
     {
-      "credential_id": "umJ34z-mMmPkjG8hqYv1Ka5zT3e4-KnLY64fRR5qxMs",
-      "prf_salt": "B_xw1jcClruPQoHzySpY4ky4xxZDQrvCwTUXSnmb59A",
-      "wrapped_private": "AeLUyBhOVXpP7OEwj4W019oUQTilEcnWc9BqrxTqHuGlIT3B_bZ-icP1X0LFfYIr95dsW1FIeqv1BNS8hkpEN1Wt0nLhB-LHEzmabSBBRCGynFKo6iPTtqkArGz243YSIlHnpJmbLdc1Fx6mgH4rZpnDWuG3MPCzgyo7LnU98WxA3SdJUzNZ-dqzDZgeQXMm43-vpUymEGKvAgBuznhV6VxiISygKjE",
-      "prf_output": "sNYBJHRUXYpybhLiuq2HG85W_6nuhL68S6hdzqIktxo"
+      "credential_id": "T1YV3iEOcAezEBuDqOyA8RBQmny02eOvN84t0Veg9ew",
+      "prf_salt": "86SJXq107-Bgcr9lRR7Tim_etVNQbhVVt_FLhODD2i0",
+      "wrapped_private": "AdfBFycXZqc9Csy37L_aHRNm2PXjFPLyLOBQOkj-kyQq3LbXZiKI5MuIMIZiB9Pfwnwc7A2wnG7s-0sZmOb1TQObJLefqTYsnNcn3Ym1HWT9OGv9fYV3cww6PpPX_TLOtJVKWx3W12ZSQf7Ep7mRXN7JdBlLnHnsWyM8mgAIO7DcI7T3hlTefiVUEgf_aqaNRkvlCaWGyCre8KY3CWuwsbBH9qineMs",
+      "prf_output": "E09OIjKEoPQKsE1CIwi-EHKxBsS9g4p1kRktxfp7Jko"
     }
   ],
   "clinic_grant": {
     "clinic_id": 3,
     "doctor_id": 17,
-    "wrapped_private": "AQQeA-1zIB0VXfZQKDGBefgZvIDxo3abU0FYYNRKY7Yt8vEmpEEE1lFfIq7utfcIS_yKzjXHozuzHy_juErD4q2R24uGBpMmSSxpKZmH1fNS9fIjRixVxx8MD03qyIVQWxqLnOnBGmJxd81OXiymhP86QCkZmHbcEMgM00ZaqhBYjYY_LXlgs5CtPeYcavCk71IDO7TrTd13l5SKbXjIUogqLk4V0vGr13TpAZcsnHLK0GqgdJvDijOEqjX6T6W0Y8nq2RGEzGXYnkTl7qN2w2gQG5Go2aCKKR4KqA"
+    "wrapped_private": "AQQ14jlS_HaML-gR_KgbOCH4hvb7QzJE4WlOhunpMTqHBPGqF5xY5ARA4n9NNtEFhUZrG2J_iYkZDrH75MgWZFO4hNbQwGKa0HKv9jFKJ6J_DsADMj0CMts7afqeEJ0XKAJ4K7riO8M6rULvHl4eUUnSCMsbBlIE3wyd3AEMo9iLPRAK7AgvnwsTKvv2qzgIYcxIokWBXBSBA9aYvWKc9pFKoLk_z-EjH6s4TSbLgrW2gjhZd99OE8mhz6mQcX5ISjdb-A1odKLq9lpkg9yVvItRr3Dkyfo_py23aQ"
   },
-  "rsa_wrapped_dek": "lEU5oE2OPJ3v4G_hS0b82PfoS9HvWDptQeoq6dsrxQH-wSrU-wDo3UEVipSN85HjDgIKWvVvTUmDFYUN1GVQjZa6B0shmyMoBsvh6TDK7PN3QH-_qbKTFLr6AojOPh5MWiOGB5ApKZbF2TvFEOvpAq_Ia4nFBA9A5H3h-pqfHfRzvbtW-yN3X4CTFIWC3Ugxxsc1ML-daPVO7ubnpv2IeDDLhk_Nt8Ij5w9CEftkfeWSe3ul3-p77Ux1dwBCqjP3_t01W32m3i1xeuth4A0nopzMh61_-ow6P7NsNbhuwV6G432RhBpxiedXXMcemvwUB_v2OVkWfV3Hb8FRoeCDIz6_YCPrt-k1HSz0FY48ivzNbA-huOIFfmLt5C6tOjM9yKYugAPFZR7OfVn5MEi9XRKdpOFBlUGwHEhbqgKJEL3v3zPzDQoWFzWgUcsl9dvEd_kHB1BfQ2B-nAECXE0BZ00M0_jQZzDmp8L0E8r5TrzBPMD1LRjKP4mBw19tPPMB",
-  "clinic_fingerprint": "HNYV F5ML G4HP 7GT5 D4A4 P3IW FGVR D7MI"
+  "rsa_wrapped_dek": "LDwbNjne_k6Yhn61IKH7uHo6HTKcpaAOvy-okToLWbgRRE273YIhvylTjdsnldGgK3jlTHCJC9KyAGkYTUNlyYoY6sA6-xHHBH0E0PfXEkjdivCXGSYvK3PwotL_82Ror7_y0EvmyEXHkXUOXdGsPyOqTbRR0mbMSjDgofhZjkhUJnws70hKWFPl3JO1V-NBToDMxQHvehoZ3hmvcjpzLaUF61XdERQJxZdOBxE7pTMBcJJu1xGxs45RxRyzf84HvbUIga_4dmcJhaem98LtE1lQJ4SbxnygGVeRwA-Le78a9WGK_zg2R3x3etfJvmvVLEnofnybMi_sdXgeA05Xor9FtixsjroYcjrTEB1WhyJo75ylZtIKip5jHI4Pfd8R_hr-qvpUrEtbeRU8juEGxoYLOuTeJCZK6w6H1jqkTkRdY4z1hso-KR_N2XtBO67YK_wSxahdo82z5SMDXA75k486l8AH-u1A3tLM_Hyi27_B9qzm5_I_WRz9UBXkuHZ8",
+  "clinic_fingerprint": "BF3M MNUD EPYY 42TT TJIK X5AO NSWT JIL7"
 }

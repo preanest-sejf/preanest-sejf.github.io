@@ -63,7 +63,7 @@ jobs:
         with:
           path: dist
 
-  # Publikacja na https://bobik-2.github.io — tylko z main (polityka środowiska github-pages), po zielonych `test` i `build`.
+  # Publikacja na https://preanest-sejf.github.io — tylko z main (polityka środowiska github-pages), po zielonych `test` i `build`.
   deploy:
     needs: [test, build]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

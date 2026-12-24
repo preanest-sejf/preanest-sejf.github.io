@@ -1,8 +1,8 @@
 // Lista kluczy strony demo — wyłącznie w tej przeglądarce (localStorage).
 // Sam YubiKey nie da się przejrzeć ze strony WWW; prawdziwa lista kluczy
-// lekarza to DoctorKeyWrap w bobik-2.
+// lekarza to DoctorKeyWrap w Preanest.
 
-const KEY = "bobik-sejf/demo/keys/v1";
+const KEY = "preanest-sejf/demo/keys/v1";
 
 export function createStore(storage) {
   let persistent = true;

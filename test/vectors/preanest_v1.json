@@ -1,0 +1,87 @@
+{
+  "format": "preanest_v1",
+  "note": "Wektory formatów serwera Preanest dla sejfu (spec B, „Wektory krzyżowe”). Klucze wyłącznie testowe. Bajty: base64url bez paddingu (F8). clinic_wrap = HPKE(DEK) do klucza kliniki z info = dek_info(interview_id). sealed: koperta Sealed pod DEK z kontekstem sealed_context(interview_id, field), nagłówek niesie interview_key_id. stc: koperta SealedToClinic do klucza kliniki z kontekstem stc_context(clinic_id, field), nagłówek niesie clinic_key_id. value = wartość po JSON.parse. lease_aad informacyjnie (sejf go nie używa). rsa_lease_key: klucz dzierżawy dla F6 — sejf pakuje DEK RSA-OAEP(SHA-256, MGF1-SHA-256, bez etykiety) do public_key_spki_der. negative: error = kod, który sejf ma zwrócić dla elementu open.",
+  "interview_id": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+  "clinic_id": 3,
+  "interview_key_id": "11111111-2222-4333-8444-555555555555",
+  "clinic_key_id": "66666666-7777-4888-9999-aaaaaaaaaaaa",
+  "dek": "uavA8WJkj9b07TRprf0I5bJ3z5uKrBeC_E6EtA4cMLk",
+  "clinic": {
+    "private_key_pkcs8_der": "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgNBY_uOMR0a9XyEem9NDhaR54zR0pFYn9H-l_YBuplQmhRANCAATDbhNm0wXxa1o8CmKQXpCOvn_sHmTRhYs4k5zc2S_Z1qOAc3-8yT-OXqR3py6bITI6nQ0_Wbe2IvSAdXu-fwE7",
+    "public_key_spki_der": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEw24TZtMF8WtaPApikF6Qjr5_7B5k0YWLOJOc3Nkv2dajgHN_vMk_jl6kd6cumyEyOp0NP1m3tiL0gHV7vn8BOw",
+    "fingerprint": "BF3M MNUD EPYY 42TT TJIK X5AO NSWT JIL7"
+  },
+  "clinic_wrap": {
+    "info": "preanest/dek/v1|interview=3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+    "blob": "BJj3Zhian8ovQMfH5XO2dOmmPPQaKtnnQxcNuT7-NnYetRT7IAVwGH0LVJ0di_8yjIon-mVfxoLhuoBgx0HyL-xr8bRZ9gzjH-MowCtkJWssFmTIizNSI2YsuMkBPmQNnjrJdlX4eI40mgOD8kr4ouM"
+  },
+  "sealed": [
+    {
+      "field": "interviews.Interview.first_name",
+      "value": "Grażyna",
+      "blob": "AREREREiIkMzhERVVVVVVVVmFE5C50070KuGDyF7enzGxrFj-MQYGzkVWFuEDrDmztVbZp3xwA"
+    },
+    {
+      "field": "interviews.Interview.age",
+      "value": 77,
+      "blob": "AREREREiIkMzhERVVVVVVVWdeIhctarA6X98OXt-rKOsD7AAn7VJ7eAvSLY-wHY"
+    },
+    {
+      "field": "interviews.Interview.surgery_type",
+      "value": "Cholecystektomia laparoskopowa",
+      "blob": "AREREREiIkMzhERVVVVVVVXmVdH6ak93Xw9LbvLbF5Nn2oOhF1QIuk0iwEidCsJMIQJzw6oJctP4dmcFSPYuqlPpYkJ5IJvlHcE2N_w"
+    }
+  ],
+  "stc": [
+    {
+      "field": "interviews.Interview.cancelled_reason",
+      "value": "Pacjentka przeniesiona do innego szpitala",
+      "blob": "AmZmZmZ3d0iImZmqqqqqqqoERMPeINHQd9zqXyUjAXcnSZlJ7g-MdvTTJ8qnzCdGxF4r-RImH-r8VydknbKCvXpDfKH3f6YTwGlSuuBRWSj_oDJJ9jVaXAuVv1OTEsRFDl2FMxZbXt_ynTl0bg1xU1w2Q1SunwPO7AbA63jp3hnoyfBrmgpDHuBCWiQ5"
+    },
+    {
+      "field": "core.WithdrawalLog.reason",
+      "value": "Żądanie pacjentki",
+      "blob": "AmZmZmZ3d0iImZmqqqqqqqoE_1Fd9U3A5Wd4OB3XUcbcHFlVHQvrDW6-3Eo-kNtwlgnYON4eS8gm_MzDF4kXxfkRQSVSEsqlCa9aw5kxZ0iFoh5Cq84zlgQsAg0UN_9BqLMDjhLL1Qs5KBj5pz1OgooMA3iApBY"
+    }
+  ],
+  "lease_aad": "preanest/lease-dek/v1|interview=3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+  "rsa_lease_key": {
+    "private_key_pkcs8_der": "MIIG_gIBADANBgkqhkiG9w0BAQEFAASCBugwggbkAgEAAoIBgQCbFlfIMGnY2UCTz9HQLTwGPY41sMcKPlaW5bjRM74koEKpAVqRjLi2uDMvFf08d_BwZ25lF_6PDLGLGvKNrxkxMDK2o7QGM_cdXG256JOP_BO84NwOK8-w6URLlwrzfSWPjbXrv1zTrccsjveIGmGI5KS8yOpF8Ver8_bR4OdaVrRQxqHs1Sp17zHzE8OcJHa8A2IOc8LY1P0uF1VjER3iKXqFkS2X1ewQQglHjnJfnTo1QdgC6Y1H0t2uKh7VBUA3sLMdHPmBujWUVI7W3sW3_Lhy1rctgGOo5gJHMqtOfWYerZSlU9o1JgXhiIvi1k0vWMc6S_LKsq5RtXeH4MuSdl7VYw_jlbIHhyWIpoTFGiFVfbSY2VK95lOVvRpGL2lLLiNvCRXO7vV9hpA5lbqiKH_bzioKcYIdyn83DFsUpTPAdTYYGYjtWP_ydW5vowGcr75Y5IPIhkoqQbeOjaQDj2SItaLFK8bHeXsugJeB81CFlOQvGzIunTg0q8G0c_8CAwEAAQKCAYAUOUV-MgNY3KUarAg7bO1TD6uKndWpeiKW2o26HioRTaK-YOemFk3aFKAmvOfWfvooNkdY6y2YtY-Lc8VQgOu4lIVFzYgtd5D7JQacA9Ow_C64u9vbrzk4uS_c6ZfrKOqBKKTMrBosnRCIONEs-upgIcIdFNgpVxpXLouvp8k-Pb3q0KmPSubsFSKUL64bn6JUzIjOGKi-gjEigGFz9z3zNEnUFBqiyP8tHudl4OdSR5xZEzqE0Amf5ZlfMQKZ8G1Q2QmoRrAKwofnIxYQblEXvjOve5o_NkdbI9M0zwCGCKl91gyhyDcbItQgiMs9xiJU6K3M7EOMI_G_rPlu0hcTpvImtNYfZ9DEcgKIOkb8ga1y2bmSl13ZnWrJ7U-CMqixUDy3YzRqVa8l_avLZrCf_w72Is6JhIOXEG-8Ee--uUaC2v8kVIJ2L9TTvqbHHg7z7culCsUulBXgP-2YrhAYscJPF2O5I2mgLEvTJDB9KtToRAglNc0xc91OEY9cEykCgcEA0TeWrzD6ktgnbKlTzTBHaEU0s7ibSdD0mFjSYDVOm-7URb6SdeDNl6rRdHoyDZjxJ2Th1yyOV0Log6U1iC9oN0Onuxhw28Y0FcxWc4DTAuMaiBBNuMxGG4pDLwxXRWNUx0xNr-tMQdnfJJot0uZKh6tIf5E-dGRufWwUgz9mRAYeiJNm5yXre7chbnfWkdVlDU7bec_oYvzvF301NQTmRMPh1hGekM92fn2PyfEymHNqPdHIqCHLD5siP0SZ8xOHAoHBAL3EJeaVxV3E4mAxtltaNFdBtX2_TfwQF2iu_GQJDz4ubbTxCA00m0ZrTklFscTIfflGRBEWzRs9T9f_M0CLcXkFx1qLlCJ3n7nCtSyoWLGvVP0wuG2VvttTcJ8At-ofCyzParBWAPEN1W4DF3d15g41BB8cojTuPBz7CYxa1Bgl8rD4QCvnmCakK5o1NDQHRdImjT679CCycgD3G5IxtCwGaCg_dAaJEsj2xG7rTAx-C4qWpaWzGfgzJO7fL9qpyQKBwQCeD0kgAfjMh9EBHsvY8OiBtgci4A0xr1Oa5T_Kv3ssAzsLlfZAaB3qv3qObOLzsuA9ytF0Jo1DD6FqE55lzKsHVW2aw9Q_tXYUIdQOXv0L6VdaBDczreApXkNzf_dOzMR37QWkKjfqaBdVJ8YG10TnSlfzSF_OvzFaQBUfMv6n1ZerxvCvIM7PIIN5WcAZXQaDD1hwpsoCPuTC8i0IaTMuMG6ls5n__TygQ2wmPLrkwg05twvJOf6XQ7ST59gG9HECgcAW8_29mUoJIIJdLkYnYI7KKxl_vz74iR27vMasdugQFl-QrkLSDhXl-565gCOTcMjD-PrMslxWuiDJOIYDfZpZEBjf29gsHxoDxwhRAX_Q5is6gMUeBCnUr5AEu3qDaAPbBK-b6pssjQbOyrLw8SLFfyYjeTwpeNNukfLCtk3HKffj7fMdHGMr8VmQynSpAmQwmhclimhp-AuQEFOWaEqptJCupZYsIDJUenyiCfXl4O0Wc0hP9Yzjl5QVDIvmP_kCgcEAsuRtKLU2PtUQcDOwz8kdTuljhpWpc8yI5uirBcIzqtYPOzjsTp3w-6I-ut0yaTRDdTofXc15DZTPvjEnU61OERxIiiuuICzEFWkFfcgzYP3tiBgzrCFIhCyWRB37dRn2qG1_b-d_yh9EFTByFJX7zBFzMBTmiWEIm-dBeBk5XsBMLbjdexwNGYo34Dttk7Tk88JA5uPXZ2LDMig0PTVEZ6VOWFRqQ2qyxC6HMx_Qi3bQltlKSghEkPJYIIEoRNhy",
+    "public_key_spki_der": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAmxZXyDBp2NlAk8_R0C08Bj2ONbDHCj5WluW40TO-JKBCqQFakYy4trgzLxX9PHfwcGduZRf-jwyxixryja8ZMTAytqO0BjP3HVxtueiTj_wTvODcDivPsOlES5cK830lj421679c063HLI73iBphiOSkvMjqRfFXq_P20eDnWla0UMah7NUqde8x8xPDnCR2vANiDnPC2NT9LhdVYxEd4il6hZEtl9XsEEIJR45yX506NUHYAumNR9Ldrioe1QVAN7CzHRz5gbo1lFSO1t7Ft_y4cta3LYBjqOYCRzKrTn1mHq2UpVPaNSYF4YiL4tZNL1jHOkvyyrKuUbV3h-DLknZe1WMP45WyB4cliKaExRohVX20mNlSveZTlb0aRi9pSy4jbwkVzu71fYaQOZW6oih_284qCnGCHcp_NwxbFKUzwHU2GBmI7Vj_8nVub6MBnK--WOSDyIZKKkG3jo2kA49kiLWixSvGx3l7LoCXgfNQhZTkLxsyLp04NKvBtHP_AgMBAAE",
+    "fingerprint": "B373 P2NB A3HT VE6O RL6R CLQB J7RZ AL5C"
+  },
+  "negative": [
+    {
+      "kind": "sealed",
+      "case": "inne_pole",
+      "interview_id": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+      "field": "interviews.Interview.age",
+      "blob": "AREREREiIkMzhERVVVVVVVU6eZu5jdXSEuWms16gOW3PLlrLU7p-YzufP2xOGLyTlKmYVVeM9g",
+      "error": "decrypt_failed"
+    },
+    {
+      "kind": "sealed",
+      "case": "inny_wywiad",
+      "interview_id": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+      "field": "interviews.Interview.first_name",
+      "blob": "AREREREiIkMzhERVVVVVVVVPMyNeBml060uxrlYgUDVZOUPLoLrTMoz-UMIO0VR-0Mf-qDwSGQ",
+      "error": "decrypt_failed"
+    },
+    {
+      "kind": "sealed",
+      "case": "inny_klucz_wywiadu",
+      "interview_id": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+      "field": "interviews.Interview.first_name",
+      "blob": "AZmZmZmIiEd3hmZVVVVVVVWcp_mk8bFklDHPbop6QyQZqYSCANXFIzfuEIm2KPZ2VKIz1sjscw",
+      "error": "key_mismatch"
+    },
+    {
+      "kind": "stc",
+      "case": "inna_klinika",
+      "clinic_id": 3,
+      "field": "core.WithdrawalLog.reason",
+      "blob": "AmZmZmZ3d0iImZmqqqqqqqoEBa1oEojprcvTIDWIWNNpC0XUUk0ih53SalVGHt2N4fBvlJO4_SrLvPAU_6hOZzHp13nJJerzWLtTg1xk4yawQWRwHOHa0f2hQnqS_XhZzAOVWcd3P8aepRuVjdNYUUVGYrfgdpc",
+      "error": "decrypt_failed"
+    }
+  ]
+}

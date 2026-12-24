@@ -1,24 +1,32 @@
-# bobik-sejf
+# preanest-sejf
 
-Sejf kluczy dla [bobik-2](https://github.com/iplweb/bobik-2): mała statyczna strona osadzana w
-panelu lekarza jako iframe na **osobnym originie** (`https://bobik-2.github.io`, RP ID WebAuthn
-`bobik-2.github.io` — na zawsze). Trzyma klucz prywatny lekarza, klucze prywatne klinik i DEK
+Sejf kluczy dla [Preanest](https://github.com/iplweb/preanest): mała statyczna strona osadzana w
+panelu lekarza jako iframe na **osobnym originie** (`https://preanest-sejf.github.io`, RP ID WebAuthn
+`preanest-sejf.github.io` — na zawsze). Trzyma klucz prywatny lekarza, klucze prywatne klinik i DEK
 otwartych wywiadów wyłącznie jako nieeksportowalne `CryptoKey` w pamięci; odblokowanie kluczem
 sprzętowym z PIN-em (WebAuthn PRF, `userVerification: "required"`). Z panelem rozmawia wyłącznie
-przez `postMessage`; z serwerem bobik-2 — wcale.
+przez `postMessage`; z serwerem Preanest — wcale.
 
-Kontrakt (formaty F1–F8, protokół, limity, kody błędów): spec B w repo bobik-2,
-`docs/superpowers/specs/2026-10-24-szyfrowanie-b-sejf-design.md`. Plan tej wersji:
-`docs/plans/2026-10-25-b1-protokol-krypto.md`.
+Kontrakt (formaty F1–F8, protokół, limity, kody błędów): spec B w repo Preanest,
+`docs/superpowers/specs/2026-10-24-szyfrowanie-b-sejf-design.md`. Plan pierwszej wersji:
+`docs/plans/2026-10-25-b1-protokol-krypto.md` (sprzed zmiany nazwy: konteksty kryptograficzne
+`bobik/*/v1` to dziś `preanest/*/v1`; rozstrzyga `src/crypto/context.js`).
 
 ## Hosty panelu
 
-`ALLOWED_PARENT_ORIGINS` w `src/config.js` to od v0.3.0 wyłącznie `https://bobik.iplweb.pl`.
+`ALLOWED_PARENT_ORIGINS` w `src/config.js` to od v0.4.0 wyłącznie `https://preanest.pl`.
 Sejf odpowiada tylko panelowi pod tym originem; panel pod innym hostem (np. domena kliniki) dostaje
 `vault_unreachable`, dopóki nowa wersja nie dopisze tego hosta. Wersja z hostem produkcyjnym ma
 wyłącznie originy `https://`, a wersje z loopbackiem (0.1.0, 0.2.0) są unieważnione — inaczej
 dowolny proces na `127.0.0.1:8000` u lekarza rozmawiałby z sejfem pod produkcyjnym RP ID. Pilnuje
 tego `test/unit/release.test.js`. Lokalnie listę podmienia `scripts/serve.mjs` (sekcja „Dev i E2E”).
+
+Kliniki pod `https://preanest.pl/<nazwa>/` mają ten sam origin, więc sejf działa w nich bez zmian.
+Subdomena `<nazwa>.preanest.pl` i własna domena kliniki to inne originy: lekarze korzystają z sejfu
+przez adres z podfolderem.
+
+Wersje 0.1.0–0.3.0 wydano pod dawnym adresem `bobik-2.github.io`; tutaj ich nie ma, a pierwsze
+wydanie to 0.4.0. Kluczy zarejestrowanych pod dawnym adresem nie da się przenieść.
 
 ## Układ
 
@@ -50,15 +58,27 @@ wycofuje się je wpisem w `public/revoked.json` (sejf w unieważnionej wersji od
 2. Unieważnienie starszej wersji: dopisz ją do `public/revoked.json` w tym samym PR-ze.
 3. `npx vitest run` i `npx playwright test`. Gdy `src/` jest gotowe i zacommitowane:
    `node scripts/release-sums.mjs HEAD > releases/X.Y.Z.sha256`, commit.
-4. PR → zielone `test` i `build` → podpisany tag na głowie PR-a: `git tag -s vX.Y.Z -m "vX.Y.Z"`,
-   `git verify-tag vX.Y.Z`, `git push origin vX.Y.Z` — **przed** merge'em (build `main` z linkiem
-   do niewydanej wersji pada).
+4. PR z podpisanymi commitami. Dopóki nie ma tagu, job `build` i ostatni krok joba `test`
+   („Wydane wersje i odtwarzalność”) **muszą** być czerwone; kroki Vitest i Playwright mają być
+   zielone. Dopiero wtedy podpisany tag na głowie PR-a: `git tag -s vX.Y.Z -m "vX.Y.Z"`,
+   `git verify-tag vX.Y.Z`, `git push origin vX.Y.Z` (`origin` = `preanest-sejf/preanest-sejf.github.io`).
+   Tag nie uruchamia CI: ponów czerwone joby (`gh run rerun <id> --failed`) i poczekaj na zielone
+   `test` i `build`.
 5. Merge **commitem scalającym** (`gh pr merge --merge`).
    Deploy z `main` publikuje wszystkie wersje. Ponowny deploy: `gh workflow run CI --ref main`.
-6. Sprawdzenie: `curl -fsSI https://bobik-2.github.io/vX.Y.Z/` (200) i
-   `curl -fsS https://bobik-2.github.io/revoked.json`.
-7. W bobik-2: commit zmieniający domyślne `KEYVAULT_VAULT_VERSION` w `settings.py` (job CI
+6. Sprawdzenie: `curl -fsSI https://preanest-sejf.github.io/vX.Y.Z/` (200) i
+   `curl -fsS https://preanest-sejf.github.io/revoked.json`.
+7. W Preanest: commit zmieniający domyślne `KEYVAULT_VAULT_VERSION` w `settings.py` (job CI
    `e2e-vault` klonuje sejf w tagu `v<wersja>`).
+
+### Nowe repo (jednorazowo)
+
+Pages trzeba włączyć ręcznie, zanim ruszy pierwszy deploy: źródło „GitHub Actions”
+(`gh api -X POST repos/<repo>/pages -f build_type=workflow`, a gdy Pages już istnieje: `-X PUT`).
+W repo `<organizacja>.github.io` GitHub sam włącza Pages w trybie `legacy` już po pierwszym pushu i
+publikuje surowe pliki z pominięciem builda: przełącz tryb od razu i anuluj przebieg „pages build
+and deployment”. Środowisko `github-pages`
+ograniczyć do gałęzi `main`. Potem `scripts/repo-rules.sh`.
 
 ### Zabezpieczenia repo
 
@@ -116,11 +136,11 @@ npx playwright test      # panel 127.0.0.1:8000, obcy panel 127.0.0.1:8002, sejf
 
 `node scripts/serve.mjs <port> <host> <prefiks>=<katalog>… --dev-config` podmienia przy serwowaniu
 listę originów panelu w `src/config.js` na `http://127.0.0.1:8000` (atrapa) i
-`http://localhost:8000` (dev bobik-2); `--parent-origins=a,b` podaje własną listę (np. port
-`live_server` w E2E bobik-2). Przykład dla dev bobik-2 (`KEYVAULT_VAULT_ORIGIN=http://localhost:8001`):
+`http://localhost:8000` (dev Preanest); `--parent-origins=a,b` podaje własną listę (np. port
+`live_server` w E2E Preanest). Przykład dla dev Preanest (`KEYVAULT_VAULT_ORIGIN=http://localhost:8001`):
 
 ```bash
-node scripts/serve.mjs 8001 localhost /=public /v0.3.0=src --dev-config
+node scripts/serve.mjs 8001 localhost /=public /v0.4.0=src --dev-config
 ```
 
 Podmiana nigdy nie trafia do `dist/`.
@@ -137,7 +157,7 @@ we wszystkich trzech silnikach). Bez `ancestorOrigins` (starsze przeglądarki) r
 - `open`: element `sealed` wymaga `interview_id` (dokleja go panel z `ciphertexts.interview`), pola
   z `blob: null` panel pomija; nowe wywiady w paczkach ≤ 10 (limit okna 5 min).
 - `unlock` przyjmuje `credentials` z `GET state/` wprost (nadmiarowe pola ignorowane), najwyżej
-  **10 poświadczeń** na lekarza (więcej → `bad_args`). `add_credential` przy 10 poświadczeniach
+  **20 poświadczeń** na lekarza (więcej → `bad_args`). `add_credential` przy 20 poświadczeniach
   zwraca `max_credentials` przed pytaniem lekarza; serwer ma ten sam limit (`409 max_credentials`).
 - Po odblokowaniu sejf pokazuje „Lekarz nr N · odcisk Twojego klucza: …” — numer i odcisk, które
   odbiorca grantu podaje nadającemu.
@@ -155,7 +175,7 @@ we wszystkich trzech silnikach). Bez `ancestorOrigins` (starsze przeglądarki) r
   dozwolone tylko widoczne znaki w NFC z pojedynczą zwykłą spacją (bez znaków sterujących,
   formatujących, separatorów wierszy, spacji innych niż U+0020, podwójnych spacji, spacji na
   brzegach, znaków `Default_Ignorable_Code_Point` — m.in. wypełniaczy Hangul i selektorów wariantu
-  emoji — oraz U+2800) — inaczej `bad_args`. Pola modeli bobik-2 mają do 200 znaków, więc panel normalizuje
+  emoji — oraz U+2800) — inaczej `bad_args`. Pola modeli Preanest mają do 200 znaków, więc panel normalizuje
   i skraca etykietę przed wysłaniem.
 - `grant_lease`: `clinic_wrap` ma dokładnie 113 B, inna długość → `bad_args` przed pytaniem lekarza.
 - Potwierdzenia pokazują identyfikatory związane kryptograficznie: numer kliniki, numer lekarza
@@ -169,20 +189,20 @@ we wszystkich trzech silnikach). Bez `ancestorOrigins` (starsze przeglądarki) r
 
 ## Wektory krzyżowe
 
-- `test/vectors/bobik2_v1.json` — kopia z bobik-2 (`src/bobik2/crypto/tests/vectors/`), suma w
-  `test/vectors/SHA256SUMS` zgodna z bobik-2.
+- `test/vectors/preanest_v1.json` — kopia z Preanest (`src/preanest/crypto/tests/vectors/`), suma w
+  `test/vectors/SHA256SUMS` zgodna z Preanest.
 - `test/vectors/sejf_v1.json` — formaty sejfu (F1–F4, F6, F7) z podstawionym wynikiem PRF;
   generator `node scripts/gen-vectors.mjs` uruchamiany **wyłącznie** przy zmianie formatu (wynik
-  jest losowy, a kopia żyje w bobik-2 i trzeba ją przenieść tym samym commitem formatu).
+  jest losowy, a kopia żyje w Preanest i trzeba ją przenieść tym samym commitem formatu).
 
 ## Testy ręczne (sprzęt)
 
 Procedura (lokalnie i na produkcji, YubiKey 5 w Chrome, Edge i Firefox, tabela wyników) jest w
-instrukcji sejfu w repo bobik-2: `docs/runbooks/sejf-kluczy.md`.
+instrukcji sejfu w repo Preanest: `docs/runbooks/sejf-kluczy.md`.
 
 ## Hosting
 
-Organizacja GitHub **`bobik-2`** (osobna od `iplweb`), repo `bobik-2.github.io`. W tej organizacji
+Organizacja GitHub **`preanest-sejf`** (osobna od `iplweb`), repo `preanest-sejf.github.io`. W tej organizacji
 **nie może** być żadnych innych stron Pages — dzieliłyby origin z sejfem. Wymuszone 2FA na
 kluczach sprzętowych, minimum właścicieli, chroniona `main` z wymaganym zielonym CI i podpisanymi
 commitami, podpisane tagi; deploy tylko z `main` (polityka środowiska `github-pages`).

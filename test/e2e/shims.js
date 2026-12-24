@@ -19,7 +19,7 @@ export function stripPrfAtCreate() {
 export function shiftableClock() {
   const realNow = Date.now.bind(Date);
   let offset = 0;
-  Object.defineProperty(window, "__bobikShiftClock", {
+  Object.defineProperty(window, "__preanestShiftClock", {
     value: (ms) => {
       offset += ms;
     },

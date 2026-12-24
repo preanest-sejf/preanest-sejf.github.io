@@ -2,31 +2,31 @@ import { describe, expect, it } from "vitest";
 import { fromB64url, toB64url } from "../../src/b64.js";
 import { generateClinicKey } from "../../src/crypto/clinic.js";
 import { fakeUi } from "../helpers/fake-ui.js";
-import { BOBIK2 } from "../helpers/vectors.js";
-import { loadBobik2Clinic, makeVault, registerDoctor, unlockDoctor, unlockFromVector } from "../helpers/vault.js";
+import { PREANEST } from "../helpers/vectors.js";
+import { loadPreanestClinic, makeVault, registerDoctor, unlockDoctor, unlockFromVector } from "../helpers/vault.js";
 
 const NEW_KEY_ID = "0b6f7a52-1c1e-4a7e-9d43-2a1f5e8c9d10";
 const JUNK_KEY = toB64url(new Uint8Array(91).fill(7));
 
 describe("load_clinic_key (F4, V-1, V-6)", () => {
-  it("grant z sejf_v1.json otwiera klucz kliniki z bobik2_v1.json; odcisk = odcisk z bobik-2", async () => {
+  it("grant z sejf_v1.json otwiera klucz kliniki z preanest_v1.json; odcisk = odcisk z Preanest", async () => {
     const t = makeVault();
     const S = await unlockFromVector(t);
-    expect(await loadBobik2Clinic(t, S)).toEqual({ clinic_key_id: BOBIK2.clinic_key_id, fingerprint: BOBIK2.clinic.fingerprint });
+    expect(await loadPreanestClinic(t, S)).toEqual({ clinic_key_id: PREANEST.clinic_key_id, fingerprint: PREANEST.clinic.fingerprint });
     expect(t.vault.keys()).toHaveLength(2);
     expect(t.vault.keys().every((k) => k.extractable === false)).toBe(true);
   });
 
   it.each([
-    ["inny clinic_id (info grantu)", async () => ({ clinic_id: BOBIK2.clinic_id + 1 })],
+    ["inny clinic_id (info grantu)", async () => ({ clinic_id: PREANEST.clinic_id + 1 })],
     ["inny klucz publiczny kliniki (B-D4)", async () => ({ clinic_public_key_der: toB64url((await generateClinicKey()).spki) })],
   ])("%s -> unwrap_failed", async (_name, change) => {
     const t = makeVault();
     const S = await unlockFromVector(t);
     const args = {
-      clinic_id: BOBIK2.clinic_id,
-      clinic_key_id: BOBIK2.clinic_key_id,
-      clinic_public_key_der: BOBIK2.clinic.public_key_spki_der,
+      clinic_id: PREANEST.clinic_id,
+      clinic_key_id: PREANEST.clinic_key_id,
+      clinic_public_key_der: PREANEST.clinic.public_key_spki_der,
       wrapped_private: S.clinic_grant.wrapped_private,
       ...(await change()),
     };
@@ -36,7 +36,7 @@ describe("load_clinic_key (F4, V-1, V-6)", () => {
   it("klucz publiczny kliniki nie-P-256 -> bad_key; grant < 82 B -> bad_args", async () => {
     const t = makeVault();
     const S = await unlockFromVector(t);
-    const base = { clinic_id: BOBIK2.clinic_id, clinic_key_id: BOBIK2.clinic_key_id, clinic_public_key_der: BOBIK2.clinic.public_key_spki_der, wrapped_private: S.clinic_grant.wrapped_private };
+    const base = { clinic_id: PREANEST.clinic_id, clinic_key_id: PREANEST.clinic_key_id, clinic_public_key_der: PREANEST.clinic.public_key_spki_der, wrapped_private: S.clinic_grant.wrapped_private };
     expect(await t.call("load_clinic_key", { ...base, clinic_public_key_der: JUNK_KEY })).toMatchObject({ ok: false, error: "bad_key" });
     expect(await t.call("load_clinic_key", { ...base, wrapped_private: "AQID" })).toMatchObject({ ok: false, error: "bad_args" });
   });
@@ -72,11 +72,11 @@ describe("grant_clinic_access (F4, D5, B-D4)", () => {
   it("odcisk odbiorcy w potwierdzeniu; odbiorca otwiera grant swoim sejfem", async () => {
     const a = makeVault();
     const S = await unlockFromVector(a);
-    await loadBobik2Clinic(a, S);
+    await loadPreanestClinic(a, S);
     const b = makeVault();
     const regB = await registerDoctor(b, { doctor_id: 18, display_name: "dr Piotr Zieliński" });
     const granted = await a.ok("grant_clinic_access", {
-      clinic_key_id: BOBIK2.clinic_key_id,
+      clinic_key_id: PREANEST.clinic_key_id,
       recipient_doctor_id: 18,
       recipient_label: "dr Piotr Zieliński",
       recipient_public_key_der: regB.public_key_der,
@@ -89,12 +89,12 @@ describe("grant_clinic_access (F4, D5, B-D4)", () => {
     expect(granted.recipient_fingerprint).toBe(regB.fingerprint);
     await unlockDoctor(b, regB, { doctor_id: 18 });
     const loaded = await b.ok("load_clinic_key", {
-      clinic_id: BOBIK2.clinic_id,
-      clinic_key_id: BOBIK2.clinic_key_id,
-      clinic_public_key_der: BOBIK2.clinic.public_key_spki_der,
+      clinic_id: PREANEST.clinic_id,
+      clinic_key_id: PREANEST.clinic_key_id,
+      clinic_public_key_der: PREANEST.clinic.public_key_spki_der,
       wrapped_private: granted.wrapped_private,
     });
-    expect(loaded).toEqual({ clinic_key_id: BOBIK2.clinic_key_id, fingerprint: BOBIK2.clinic.fingerprint });
+    expect(loaded).toEqual({ clinic_key_id: PREANEST.clinic_key_id, fingerprint: PREANEST.clinic.fingerprint });
   });
 
   it.each([
@@ -105,9 +105,9 @@ describe("grant_clinic_access (F4, D5, B-D4)", () => {
   ])("etykieta odbiorcy: %s -> bad_args, bez pytania (M-2)", async (_name, recipientLabel) => {
     const t = makeVault();
     const S = await unlockFromVector(t);
-    await loadBobik2Clinic(t, S);
+    await loadPreanestClinic(t, S);
     const asked = t.ui.prompts.length;
-    const args = { clinic_key_id: BOBIK2.clinic_key_id, recipient_doctor_id: 18, recipient_label: recipientLabel, recipient_public_key_der: S.doctor.public_key_spki_der };
+    const args = { clinic_key_id: PREANEST.clinic_key_id, recipient_doctor_id: 18, recipient_label: recipientLabel, recipient_public_key_der: S.doctor.public_key_spki_der };
     expect(await t.call("grant_clinic_access", args)).toMatchObject({ ok: false, error: "bad_args" });
     expect(t.ui.prompts).toHaveLength(asked);
   });
@@ -122,27 +122,27 @@ describe("grant_clinic_access (F4, D5, B-D4)", () => {
   it("niezaładowany klucz kliniki -> clinic_key_not_loaded; zły klucz odbiorcy -> bad_key", async () => {
     const t = makeVault();
     const S = await unlockFromVector(t);
-    const args = { clinic_key_id: BOBIK2.clinic_key_id, recipient_doctor_id: 18, recipient_label: "dr P", recipient_public_key_der: S.doctor.public_key_spki_der };
+    const args = { clinic_key_id: PREANEST.clinic_key_id, recipient_doctor_id: 18, recipient_label: "dr P", recipient_public_key_der: S.doctor.public_key_spki_der };
     expect(await t.call("grant_clinic_access", args)).toMatchObject({ ok: false, error: "clinic_key_not_loaded" });
-    await loadBobik2Clinic(t, S);
+    await loadPreanestClinic(t, S);
     expect(await t.call("grant_clinic_access", { ...args, recipient_public_key_der: JUNK_KEY })).toMatchObject({ ok: false, error: "bad_key" });
   });
 
   it("odcisk niezgodny (Anuluj) -> user_rejected", async () => {
     const t = makeVault({ ui: fakeUi({ answers: ["ok", "cancel"] }) });
     const S = await unlockFromVector(t);
-    await loadBobik2Clinic(t, S);
-    const args = { clinic_key_id: BOBIK2.clinic_key_id, recipient_doctor_id: 18, recipient_label: "dr P", recipient_public_key_der: S.doctor.public_key_spki_der };
+    await loadPreanestClinic(t, S);
+    const args = { clinic_key_id: PREANEST.clinic_key_id, recipient_doctor_id: 18, recipient_label: "dr P", recipient_public_key_der: S.doctor.public_key_spki_der };
     expect(await t.call("grant_clinic_access", args)).toMatchObject({ ok: false, error: "user_rejected" });
   });
 
   it("ponowne unlock czyści klucze kliniki", async () => {
     const t = makeVault();
     const S = await unlockFromVector(t);
-    await loadBobik2Clinic(t, S);
+    await loadPreanestClinic(t, S);
     t.auth.insert(S.credentials[1].credential_id);
     await t.ok("unlock", { doctor_id: S.doctor.doctor_id, public_key_der: S.doctor.public_key_spki_der, credentials: S.credentials });
-    const args = { clinic_key_id: BOBIK2.clinic_key_id, recipient_doctor_id: 18, recipient_label: "dr P", recipient_public_key_der: S.doctor.public_key_spki_der };
+    const args = { clinic_key_id: PREANEST.clinic_key_id, recipient_doctor_id: 18, recipient_label: "dr P", recipient_public_key_der: S.doctor.public_key_spki_der };
     expect(await t.call("grant_clinic_access", args)).toMatchObject({ ok: false, error: "clinic_key_not_loaded" });
   });
 });

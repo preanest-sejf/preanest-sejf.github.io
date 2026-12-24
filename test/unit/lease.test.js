@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { importLeaseKey, RSA_WRAPPED_DEK_LEN, wrapDekForLease } from "../../src/crypto/lease.js";
-import { BOBIK2, b } from "../helpers/vectors.js";
+import { PREANEST, b } from "../helpers/vectors.js";
 
 async function rsaSpki(modulusLength, publicExponent) {
   const key = await crypto.subtle.generateKey(
@@ -12,20 +12,20 @@ async function rsaSpki(modulusLength, publicExponent) {
 }
 
 describe("F6: DEK dla dzierżawy (V-7)", () => {
-  it("klucz RSA-3072 z bobik2_v1.json: 384 B, otwiera go klucz prywatny dzierżawy, bufor DEK wyzerowany", async () => {
-    const key = await importLeaseKey(b(BOBIK2.rsa_lease_key.public_key_spki_der));
-    const dek = b(BOBIK2.dek);
+  it("klucz RSA-3072 z preanest_v1.json: 384 B, otwiera go klucz prywatny dzierżawy, bufor DEK wyzerowany", async () => {
+    const key = await importLeaseKey(b(PREANEST.rsa_lease_key.public_key_spki_der));
+    const dek = b(PREANEST.dek);
     const wrapped = await wrapDekForLease(key, dek);
     expect(wrapped).toHaveLength(RSA_WRAPPED_DEK_LEN);
     expect(dek.every((x) => x === 0)).toBe(true);
     const priv = await crypto.subtle.importKey(
       "pkcs8",
-      b(BOBIK2.rsa_lease_key.private_key_pkcs8_der),
+      b(PREANEST.rsa_lease_key.private_key_pkcs8_der),
       { name: "RSA-OAEP", hash: "SHA-256" },
       false,
       ["decrypt"],
     );
-    expect(new Uint8Array(await crypto.subtle.decrypt({ name: "RSA-OAEP" }, priv, wrapped))).toEqual(b(BOBIK2.dek));
+    expect(new Uint8Array(await crypto.subtle.decrypt({ name: "RSA-OAEP" }, priv, wrapped))).toEqual(b(PREANEST.dek));
   });
 
   it("RSA-2048 -> bad_lease_key", async () => {
@@ -37,7 +37,7 @@ describe("F6: DEK dla dzierżawy (V-7)", () => {
   }, 30_000);
 
   it.each([
-    ["klucz EC", () => b(BOBIK2.clinic.public_key_spki_der)],
+    ["klucz EC", () => b(PREANEST.clinic.public_key_spki_der)],
     ["śmieci", () => new Uint8Array(300).fill(1)],
   ])("%s -> bad_lease_key", async (_name, der) => {
     await expect(importLeaseKey(der())).rejects.toMatchObject({ code: "bad_lease_key" });

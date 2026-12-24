@@ -14,7 +14,7 @@ export function toB64url(bytes) {
   return btoa(s).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
 }
 
-// Ściśle jak bobik2.crypto.b64url: alfabet [A-Za-z0-9_-], bez "=", długość ≠ 4k+1.
+// Ściśle jak preanest.crypto.b64url: alfabet [A-Za-z0-9_-], bez "=", długość ≠ 4k+1.
 export function fromB64url(text) {
   if (typeof text !== "string" || !/^[A-Za-z0-9_-]*$/.test(text) || text.length % 4 === 1) throw new B64Error();
   const s = atob(text.replaceAll("-", "+").replaceAll("_", "/"));

@@ -1,6 +1,6 @@
 // Fabryka sejfu do testów rdzenia: atrapy authenticatora i UI, zegar i timery pod kontrolą testu.
 import { fromB64url } from "../../src/b64.js";
-import { BOBIK2, loadSejf } from "./vectors.js";
+import { PREANEST, loadSejf } from "./vectors.js";
 import { VERSION } from "../../src/config.js";
 import { createVault } from "../../src/core.js";
 import { fakeAuthenticators } from "./fake-webauthn.js";
@@ -79,12 +79,12 @@ export async function unlockFromVector(t) {
   return S;
 }
 
-// Klucz kliniki z bobik2_v1.json, otwierany grantem F4 z sejf_v1.json.
-export function loadBobik2Clinic(t, S) {
+// Klucz kliniki z preanest_v1.json, otwierany grantem F4 z sejf_v1.json.
+export function loadPreanestClinic(t, S) {
   return t.ok("load_clinic_key", {
-    clinic_id: BOBIK2.clinic_id,
-    clinic_key_id: BOBIK2.clinic_key_id,
-    clinic_public_key_der: BOBIK2.clinic.public_key_spki_der,
+    clinic_id: PREANEST.clinic_id,
+    clinic_key_id: PREANEST.clinic_key_id,
+    clinic_public_key_der: PREANEST.clinic.public_key_spki_der,
     wrapped_private: S.clinic_grant.wrapped_private,
   });
 }

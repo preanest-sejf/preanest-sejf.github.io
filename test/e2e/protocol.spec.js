@@ -37,7 +37,7 @@ test("P-5: WebKit — register i unlock kończą się browser_blocked, ekran blo
 
 test("sejf otwarty jako strona najwyższego poziomu odmawia pracy (rozstrzygnięcie 9)", async ({ page }) => {
   await page.goto(`${VAULT}${VAULT_PATH}`);
-  await expect(page.locator("#status")).toHaveText("Sejf działa wyłącznie osadzony w panelu bobik-2.");
+  await expect(page.locator("#status")).toHaveText("Sejf działa wyłącznie osadzony w panelu Preanest.");
 });
 
 // Wartości zmierzone w Playwright 1.64.1 dla iframe'a z referrerpolicy="no-referrer" (jak w B2):

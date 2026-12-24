@@ -1,4 +1,4 @@
-// Atrapa panelu bobik-2: osadza sejf (?vault_path=/vX.Y.Z/, opcjonalnie ?no_allow=1) i wystawia
+// Atrapa panelu Preanest: osadza sejf (?vault_path=/vX.Y.Z/, opcjonalnie ?no_allow=1) i wystawia
 // testom window.vaultCall(op, args, timeoutMs) oraz window.vaultEvents (zdarzenia sejfu).
 const params = new URLSearchParams(location.search);
 const VAULT_ORIGIN = params.get("vault_origin") ?? "http://localhost:8001";

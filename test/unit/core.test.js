@@ -178,11 +178,11 @@ describe("add_credential (F3, B-D5)", () => {
     expect(await t.call("add_credential", { doctor_id: 18, public_key_der: reg.public_key_der, credentials: reg.credentials })).toMatchObject({ ok: false, error: "bad_args" });
   });
 
-  it("lekarz ma już 10 poświadczeń -> max_credentials, bez pytania i bez WebAuthn", async () => {
+  it("lekarz ma już 20 poświadczeń -> max_credentials, bez pytania i bez WebAuthn", async () => {
     const t = makeVault();
     const reg = await registerDoctor(t);
     await unlockDoctor(t, reg);
-    const extra = Array.from({ length: 8 }, (_, i) => ({ credential_id: toB64url(new Uint8Array([200, i])), prf_salt: SALT, wrapped_private: WRAP }));
+    const extra = Array.from({ length: 18 }, (_, i) => ({ credential_id: toB64url(new Uint8Array([200, i])), prf_salt: SALT, wrapped_private: WRAP }));
     const prompts = t.ui.prompts.length;
     const creates = t.auth.calls.create.length;
     const args = { doctor_id: 17, public_key_der: reg.public_key_der, credentials: [...reg.credentials, ...extra] };

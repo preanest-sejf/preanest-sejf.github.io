@@ -4,35 +4,35 @@ import { random, utf8 } from "../../src/bytes.js";
 import { dekInfo } from "../../src/crypto/context.js";
 import { hpkeSeal } from "../../src/crypto/hpke.js";
 import { importP256Public } from "../../src/crypto/keys.js";
-import { BOBIK2, b, bobik2ExpectedValues, bobik2LeaseArgs, bobik2OpenRequest } from "../helpers/vectors.js";
-import { loadBobik2Clinic, makeVault, unlockFromVector } from "../helpers/vault.js";
+import { PREANEST, b, preanestExpectedValues, preanestLeaseArgs, preanestOpenRequest } from "../helpers/vectors.js";
+import { loadPreanestClinic, makeVault, unlockFromVector } from "../helpers/vault.js";
 
 const MIN = 60_000;
-const stcItem = { kind: "stc", clinic_id: BOBIK2.clinic_id, field: BOBIK2.stc[0].field, blob: BOBIK2.stc[0].blob };
+const stcItem = { kind: "stc", clinic_id: PREANEST.clinic_id, field: PREANEST.stc[0].field, blob: PREANEST.stc[0].blob };
 
 async function ready(opts) {
   const t = makeVault(opts);
   const S = await unlockFromVector(t);
-  await loadBobik2Clinic(t, S);
+  await loadPreanestClinic(t, S);
   return t;
 }
 
-// Wywiady pod kluczem kliniki z bobik2_v1.json z losowym DEK — do testów limitu.
+// Wywiady pod kluczem kliniki z preanest_v1.json z losowym DEK — do testów limitu.
 async function fakeInterviews(n) {
-  const pub = await importP256Public(b(BOBIK2.clinic.public_key_spki_der));
+  const pub = await importP256Public(b(PREANEST.clinic.public_key_spki_der));
   const out = [];
   for (let i = 0; i < n; i++) {
     const id = crypto.randomUUID();
     const wrap = await hpkeSeal(pub, utf8(dekInfo(id)), random(32));
-    out.push({ interview_id: id, interview_key_id: crypto.randomUUID(), clinic_key_id: BOBIK2.clinic_key_id, clinic_wrap: toB64url(wrap) });
+    out.push({ interview_id: id, interview_key_id: crypto.randomUUID(), clinic_key_id: PREANEST.clinic_key_id, clinic_wrap: toB64url(wrap) });
   }
   return out;
 }
 
-describe("open z wektorami bobik2_v1.json (V-1, V-6)", () => {
+describe("open z wektorami preanest_v1.json (V-1, V-6)", () => {
   it("Sealed, SealedToClinic i przypadki negatywne, w kolejności items", async () => {
     const t = await ready();
-    expect(await t.ok("open", bobik2OpenRequest())).toEqual({ values: bobik2ExpectedValues() });
+    expect(await t.ok("open", preanestOpenRequest())).toEqual({ values: preanestExpectedValues() });
     expect(t.vault.keys()).toHaveLength(3); // lekarz, klinika, DEK
     expect(t.vault.keys().every((k) => k.extractable === false)).toBe(true);
     expect(t.vault.view().counters.interviews).toBe(1);
@@ -47,20 +47,20 @@ describe("open z wektorami bobik2_v1.json (V-1, V-6)", () => {
 describe("open: błędy per element i bad_args (Review Focus 3)", () => {
   it("element sealed bez wpisu w interviews -> unknown_interview", async () => {
     const t = await ready();
-    const { items } = bobik2OpenRequest();
+    const { items } = preanestOpenRequest();
     expect(await t.ok("open", { interviews: [], items: [items[0]] })).toEqual({ values: [{ ok: false, error: "unknown_interview" }] });
   });
 
   it("wywiad z niezaładowanym kluczem kliniki -> clinic_key_not_loaded dla jego pól", async () => {
     const t = await ready();
-    const req = bobik2OpenRequest();
+    const req = preanestOpenRequest();
     const interviews = [{ ...req.interviews[0], clinic_key_id: "00000000-0000-4000-8000-000000000001" }];
     expect((await t.ok("open", { interviews, items: [req.items[0]] })).values).toEqual([{ ok: false, error: "clinic_key_not_loaded" }]);
   });
 
   it("clinic_wrap innego wywiadu -> decrypt_failed dla jego pól", async () => {
     const t = await ready();
-    const req = bobik2OpenRequest();
+    const req = preanestOpenRequest();
     const [other] = await fakeInterviews(1);
     const interviews = [{ ...req.interviews[0], clinic_wrap: other.clinic_wrap }];
     expect((await t.ok("open", { interviews, items: [req.items[0]] })).values).toEqual([{ ok: false, error: "decrypt_failed" }]);
@@ -68,7 +68,7 @@ describe("open: błędy per element i bad_args (Review Focus 3)", () => {
 
   it("STC: klucz z nagłówka należy do innej kliniki -> key_mismatch", async () => {
     const t = await ready();
-    expect((await t.ok("open", { interviews: [], items: [{ ...stcItem, clinic_id: BOBIK2.clinic_id + 1 }] })).values).toEqual([{ ok: false, error: "key_mismatch" }]);
+    expect((await t.ok("open", { interviews: [], items: [{ ...stcItem, clinic_id: PREANEST.clinic_id + 1 }] })).values).toEqual([{ ok: false, error: "key_mismatch" }]);
   });
 
   it("STC: nagłówek wskazuje niezaładowany klucz kliniki -> clinic_key_not_loaded", async () => {
@@ -80,7 +80,7 @@ describe("open: błędy per element i bad_args (Review Focus 3)", () => {
 
   it("ucięty Sealed -> bad_blob", async () => {
     const t = await ready();
-    const req = bobik2OpenRequest();
+    const req = preanestOpenRequest();
     const item = { ...req.items[0], blob: toB64url(b(req.items[0].blob).slice(0, 20)) };
     expect((await t.ok("open", { interviews: req.interviews, items: [item] })).values).toEqual([{ ok: false, error: "bad_blob" }]);
   });
@@ -96,14 +96,14 @@ describe("open: błędy per element i bad_args (Review Focus 3)", () => {
     ["clinic_id tekstem", (r) => { r.items[3].clinic_id = "3"; }],
   ])("%s -> bad_args", async (_name, mutate) => {
     const t = await ready();
-    const req = bobik2OpenRequest();
+    const req = preanestOpenRequest();
     mutate(req);
     expect(await t.call("open", req)).toMatchObject({ ok: false, error: "bad_args" });
   });
 
   it("ponowne otwarcie z innym interview_key_id: DEK odpakowany ponownie, stare bloby -> key_mismatch, licznik bez zmian", async () => {
     const t = await ready();
-    const req = bobik2OpenRequest();
+    const req = preanestOpenRequest();
     expect((await t.ok("open", { interviews: req.interviews, items: [req.items[0]] })).values[0]).toMatchObject({ ok: true });
     const rekeyed = { ...req.interviews[0], interview_key_id: "99999999-8888-4777-8666-555555555555" };
     expect((await t.ok("open", { interviews: [rekeyed], items: [req.items[0]] })).values).toEqual([{ ok: false, error: "key_mismatch" }]);
@@ -184,7 +184,7 @@ describe("limit w open (V-5)", () => {
     const clock = { t: 1_000_000 };
     const t = await ready({ clock });
     clock.t += 20 * MIN;
-    expect(await t.call("open", bobik2OpenRequest())).toMatchObject({ ok: false, error: "locked" });
+    expect(await t.call("open", preanestOpenRequest())).toMatchObject({ ok: false, error: "locked" });
     expect(t.events).toEqual([{ v: 1, event: "locked", reason: "idle" }]);
     expect(t.vault.keys()).toEqual([]);
     expect((await t.call("hello")).result.state).toBe("locked");
@@ -201,7 +201,7 @@ describe("limit w open (V-5)", () => {
     }
     clock.t += 70 * MIN; // razem 9 h od odblokowania; max_age ma pierwszeństwo przed idle
     const asked = t.ui.prompts.length;
-    expect(await t.call("grant_lease", bobik2LeaseArgs())).toMatchObject({ ok: false, error: "locked" });
+    expect(await t.call("grant_lease", preanestLeaseArgs())).toMatchObject({ ok: false, error: "locked" });
     expect(t.events).toEqual([{ v: 1, event: "locked", reason: "max_age" }]);
     expect(t.ui.prompts).toHaveLength(asked);
   });
@@ -209,7 +209,7 @@ describe("limit w open (V-5)", () => {
   // Ponowny przegląd, N-1: termin mija w trakcie potwierdzenia (lekarz klika po upływie 8 h,
   // tick dławiony). Wynik operacji interaktywnej nie wraca po terminie.
   it.each([
-    ["grant_lease", () => bobik2LeaseArgs(), "rsa_wrapped_dek"],
+    ["grant_lease", () => preanestLeaseArgs(), "rsa_wrapped_dek"],
     ["create_clinic_key", () => ({ clinic_id: 5, clinic_label: "Klinika Testowa" }), "wrapped_private"],
   ])("%s: max_age mija w trakcie potwierdzenia -> locked/max_age, bez wyniku", async (op, args, field) => {
     const clock = { t: 1_000_000 };
@@ -235,7 +235,7 @@ describe("limit w open (V-5)", () => {
     t.ui.onAsk = () => {
       clock.t += MIN;
     };
-    expect(await t.ok("grant_lease", bobik2LeaseArgs())).toHaveProperty("rsa_wrapped_dek");
+    expect(await t.ok("grant_lease", preanestLeaseArgs())).toHaveProperty("rsa_wrapped_dek");
     expect(t.events).toEqual([]);
   });
 
