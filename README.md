@@ -140,7 +140,7 @@ listę originów panelu w `src/config.js` na `http://127.0.0.1:8000` (atrapa) i
 `live_server` w E2E Preanest). Przykład dla dev Preanest (`KEYVAULT_VAULT_ORIGIN=http://localhost:8001`):
 
 ```bash
-node scripts/serve.mjs 8001 localhost /=public /v0.4.0=src --dev-config
+node scripts/serve.mjs 8001 localhost /=public /v0.4.1=src --dev-config
 ```
 
 Podmiana nigdy nie trafia do `dist/`.

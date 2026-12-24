@@ -16,8 +16,8 @@ function load(text) {
 }
 
 describe("originy panelu: produkcja i podmiana dev/E2E (rozstrzygnięcie 11, P9, P12)", () => {
-  it("VERSION 0.4.0; lista produkcyjna = panel Preanest pod https://preanest.pl", () => {
-    expect(VERSION).toBe("0.4.0");
+  it("VERSION 0.4.1; lista produkcyjna = panel Preanest pod https://preanest.pl", () => {
+    expect(VERSION).toBe("0.4.1");
     expect(ALLOWED_PARENT_ORIGINS).toEqual(["https://preanest.pl"]);
     expect(Object.isFrozen(ALLOWED_PARENT_ORIGINS)).toBe(true);
   });

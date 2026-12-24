@@ -5,7 +5,7 @@ import { VERSION } from "./config.js";
 import { fromB64url, toB64url } from "./b64.js";
 import { browserOk, isWebKit } from "./browser.js";
 import { createStore } from "./demo-store.js";
-import { fingerprint } from "./fingerprint.js";
+import { fingerprint } from "./key-digest.js";
 import { fetchRevoked, isRevoked } from "./revocation.js";
 import { evaluatePrf, prfSupport, registerCredential } from "./webauthn.js";
 

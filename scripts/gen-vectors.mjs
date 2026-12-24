@@ -9,7 +9,7 @@ import { sealClinicGrant } from "../src/crypto/clinic.js";
 import { doctorWrapAad } from "../src/crypto/context.js";
 import { deriveKek, generateDoctorKey, wrapDoctorKey } from "../src/crypto/doctor.js";
 import { importLeaseKey, wrapDekForLease } from "../src/crypto/lease.js";
-import { fingerprint } from "../src/fingerprint.js";
+import { fingerprint } from "../src/key-digest.js";
 
 const DIR = "test/vectors";
 const DOCTOR_ID = 17;

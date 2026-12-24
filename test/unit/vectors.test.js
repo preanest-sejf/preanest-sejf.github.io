@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { fingerprint } from "../../src/fingerprint.js";
+import { fingerprint } from "../../src/key-digest.js";
 import { PREANEST, b } from "../helpers/vectors.js";
 
 const DIR = new URL("../vectors/", import.meta.url);

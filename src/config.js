@@ -1,6 +1,6 @@
 // Konfiguracja sejfu zaszyta w kodzie. Zmiana = nowy release.
 
-export const VERSION = "0.4.0";
+export const VERSION = "0.4.1";
 
 // Origin sejfu: https://preanest-sejf.github.io (organizacja GitHub preanest-sejf),
 // RP ID WebAuthn = "preanest-sejf.github.io" (w kodzie location.hostname).

@@ -1,3 +1,4 @@
+// Nazwa pliku nie może być „fingerprint.js”: EasyPrivacy blokuje ją jako skrypt śledzący (test/unit/blocklist.test.js).
 // Odcisk do porównania „głosowo / na kartce": SHA-256, pierwsze 20 B,
 // base32 (32 znaki) w 8 grupach po 4.
 

@@ -7,7 +7,7 @@ import { doctorWrapAad } from "../crypto/context.js";
 import { deriveKek, generateDoctorKey, unwrapDoctorKey, wrapDoctorKey } from "../crypto/doctor.js";
 import { importP256Public } from "../crypto/keys.js";
 import { VaultError } from "../errors.js";
-import { fingerprint } from "../fingerprint.js";
+import { fingerprint } from "../key-digest.js";
 import { LIMITS } from "../limits.js";
 import { PROMPTS } from "../prompts.js";
 import { bytes, label, list, posInt } from "../validate.js";

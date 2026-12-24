@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { expect, it } from "vitest";
-import { base32, fingerprint } from "../../src/fingerprint.js";
+import { base32, fingerprint } from "../../src/key-digest.js";
 
 it("base32 RFC 4648 bez paddingu", () => {
   const te = new TextEncoder();
