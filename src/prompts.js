@@ -29,7 +29,7 @@ export const PROMPTS = {
   secondTouch: (label) => ({
     kind: "second_touch",
     title: `${label}: drugie dotknięcie`,
-    lines: ["Ten klucz nie zwrócił sekretu przy rejestracji (firmware starszy niż 5.8).", TOUCH],
+    lines: ["Ten klucz albo przeglądarka wymaga drugiego dotknięcia przy rejestracji. To normalne.", TOUCH],
     confirm: "Dotknij ponownie",
     cancel: "Anuluj",
   }),

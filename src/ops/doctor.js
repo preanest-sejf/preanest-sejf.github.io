@@ -31,7 +31,8 @@ const parseDoctorKey = (req) => ({
   credentials: parseCredentials(req.credentials),
 });
 
-// Jeden nowy YubiKey: create() z PRF; bez prf.results (firmware < 5.8) drugie dotknięcie get().
+// Jeden nowy YubiKey: create() z PRF; bez prf.results (firmware < 5.8 albo
+// przeglądarka/system bez hmac-secret-mc — nie wiemy, które) drugie dotknięcie get().
 async function enroll(ctx, { doctorId, displayName, excludeIds, prompt, touchPrompt }) {
   await ctx.ask(prompt);
   const salt = random(PRF_SALT_LEN);
